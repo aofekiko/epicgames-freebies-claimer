@@ -1,0 +1,14 @@
+name: Claim Epic freebies
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  claim:
+    uses: aofekiko/epicgames-freebies-claimer/.github/workflows/claim.yml@master
+    secrets:
+      EPIC_ACCOUNTS_JSON: ${{ secrets.EPIC_ACCOUNTS_JSON }}
+      EPIC_CONFIG_JSON: ${{ secrets.EPIC_CONFIG_JSON }}
+      EPIC_SECRETS_TOKEN: ${{ secrets.EPIC_SECRETS_TOKEN }}
